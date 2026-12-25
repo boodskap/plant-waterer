@@ -1,0 +1,19 @@
+{"title": "Try it", "about": "A dose reaches the soil and stops. Flow is a guess, electronics are not simulated, the container is drawn clear.",
+ "show": "world", "format": "4.158", "physics": 8, "result": "simulated",
+ "place": "patio_table",
+ "design": {"fixed": true, "flexible": ["hose"], "finish": {"container": "glass", "container_lid": "glass"},
+  "standIns": {"stake_a": [], "stake_b": [], "peg": [], "holder": [], "probe": []}},
+ "props": {
+  "pot": {"at": ["design", "-20 mm", 0, "-177 mm"], "fixed": true, "material": "terracotta", "color": "#b5623f",
+   "shapes": [{"lathe": [[0, 0], ["88 mm", 0], ["100 mm", "145 mm"], ["106 mm", "146 mm"], ["106 mm", "160 mm"]], "wall": "7 mm"}]}},
+ "vessels": {"container": {"volume": "1.5 l"},
+  "pot": {"bed": {"z": "136 mm", "color": "#54382a", "seep": "15 ml/s", "stain": "#4a3020"}}},
+ "taps": {"hose_end": {"at": ["hose", "hose.to_x", 0, "-22 mm"], "toward": [0, 0, -1], "d": "6 mm", "rate": "14 ml/s * pump_on", "source": "container"}},
+ "camera": {"from": ["12 deg", "16 deg"], "at": ["design", "-100 mm", 0, "-40 mm"], "span": "560 mm"},
+ "readouts": [{"name": "Water in the container", "volume": "container"}],
+ "scenes": [
+  {"title": "One dose", "duration": "15 s", "expect": ["volume of container under 1.4 l", "design stays upright"],
+   "steps": [{"t": "1 s", "for": "0.2 s", "set": "pump_on", "to": 1, "button": "Soil is dry"},
+    {"t": "11 s", "for": "0.2 s", "set": "pump_on", "to": 0}]},
+  {"title": "Pump stuck on", "duration": "30 s", "expect": ["volume of container under 0.05 l"], "vessels": {"container": {"volume": "350 ml"}},
+   "steps": [{"t": "1 s", "for": "0.2 s", "set": "pump_on", "to": 1, "button": "Stick on, 350 ml left"}]}]}
