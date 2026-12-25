@@ -6,7 +6,7 @@ part "Hood" {
   made by print(walls: 4, infill: 20)
   or made by print(walls: 4, infill: 20), material "PETG"
 
-  param top = 38.4 mm in 34..60 mm "Height of the roof above the lid"
+  param top = 41.4 mm in 34..60 mm "Height of the roof above the lid"
   let wall = 2 mm
   let low = 3 mm
 

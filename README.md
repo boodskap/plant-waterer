@@ -11,7 +11,7 @@ A small solar unit that you can print and build yourself. It stands in a pot, me
 
 - **Measures before it waters.** It waters only when two readings in a row say that the soil is dry. Then it waits an hour for the water to spread, and looks again.
 - **Limits the water.** One dose is 10 seconds of pumping, about 140 ml. No setting can pass 30 seconds at a time, or 60 seconds in 24 hours, which is about 0.8 litres.
-- **Can only empty a small container.** It is not connected to a tap or a tank. If the pump or its switch ever sticks on, 2 to 3 litres can run out, and no more.
+- **Can only empty a small container.** It is not connected to a tap or a tank. If the pump's switch ever sticks on, 2 to 3 litres can run out, and no more.
 - **Stops when watering does not help.** If two doses in a row leave the soil as dry as before, it stops and warns you. The container may be empty, the hose may have slipped off, or the probe may have moved.
 - **Runs on sunlight and 3.7 volts.** A 68 × 37 mm solar panel charges a 500 mAh lithium battery inside.
 - **Works with the home receiver or LoRaWAN,** and takes its settings by radio.
@@ -28,7 +28,7 @@ flowchart LR
 
 ## Contents
 
-[How it fits together](#how-it-fits-together) · [How it keeps the water in check](#how-it-keeps-the-water-in-check) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Limits and cautions](#limits-and-cautions) · [To make this a product](#to-make-this-a-product)
+[How it fits together](#how-it-fits-together) · [How it keeps the water in check](#how-it-keeps-the-water-in-check) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Circuit board](#circuit-board) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Limits and cautions](#limits-and-cautions) · [To make this a product](#to-make-this-a-product)
 
 ## How it fits together
 
@@ -49,7 +49,7 @@ The pictures are drawn from the 3D model. Small details on the bought boards are
 | A probe wire breaks, or D0 was not cut | No water, and `sensor_fault` is reported |
 | The probe is out of the soil | It reads drier than your dry soil. If the difference is over 150 mV, no water and `sensor_fault`. If it is less, two doses at most, then it stops |
 | The container is empty or the hose is off | Two doses, then it stops and reports `water_low` |
-| The pump's transistor fails and stays on | **Nothing in the electronics stops this.** The container runs empty, so keep it small |
+| The pump's transistor fails and stays on | **With the hand wiring, nothing in the electronics stops this.** The container runs empty, so keep it small. The [circuit board](#circuit-board) has a second transistor in series that still stops it, but it does not notice that one has failed |
 | The water could run on by itself, as a siphon | The hose ends higher than the water, and a small hole in the hose under the lid lets air in |
 
 The first seven were tried on a computer with a pretend pot, except the times of the electronics, which are calculated, and the battery's own cut-off. None were tried with real parts.
@@ -144,6 +144,48 @@ The diagram is also in [a PDF](docs/wiring_diagram.pdf) for printing.
 | Across the pump | 1N5819 with its stripe to pump +, and 100 nF |
 
 **Never connect D7 straight to the gate.** The pump would still run, but nothing would stop it when the program hangs. The radio board uses D1 to D5 and D8 to D10, so leave those free. Transistor pin orders differ between makers, so check the datasheet for yours.
+
+## Circuit board
+
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
+This board can replace the wiring above. The radio boards are the same bought ones, simplified in the pictures, and the program does not change.
+
+> [!IMPORTANT]
+> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
+
+The costs above do not include it. Everything is in [`hardware/pcb`](hardware/pcb): the KiCad 9 project, [the schematic](hardware/pcb/fabrication/plant_waterer_schematic.pdf), [the files for the board maker](hardware/pcb/fabrication/plant_waterer_gerbers.zip), [the parts list](hardware/pcb/fabrication/plant_waterer_parts_list.csv) and the placement file. Order 2 layers, 1.6 mm, with a lead-free finish. Fill in the shop's part numbers yourself, and check each part's direction in the maker's preview.
+
+**What differs from the wiring above**
+
+- **Two transistors in series switch the pump** (Q3 and Q4). Each has its own drive from D7, so if one fails and stays on, the other is meant to stop the pump. Nothing reports the first failure, so the container still has to be small.
+- Each drive uses one BAT54S in place of two 1N5819. By calculation the gates reach about 2.5 V or more, and the pump stops within 0.2 seconds, as with the hand wiring.
+- A transistor (Q1) protects the XIAO from a reversed battery. Check the plug with a meter all the same.
+- The XIAO's D0 does not reach the radio board, so there is no pin to cut. Never plug the two boards onto each other here.
+- The plugs below replace the plug pair in the parts list, and no two of them are alike.
+
+| Socket | Type | Wires |
+|---|---|---|
+| J1 BATTERY | JST PH, 2 pins | + and − as marked |
+| J2 SOLAR | JST XH, 2 pins | + and − as marked |
+| J3 HEAT SW | JST XH, 3 pins | The heat switch on the two outer pins |
+| J4 PROBE | JST XH, 4 pins | V+ to the probe's VCC, OUT to AOUT, G to GND. The last pin is free |
+| J5 PUMP | JST XH, 5 pins | Pump + on the two pins marked +, pump − on the two marked −. The middle pin is free |
+
+Fit the pump's and the probe's plugs after their wires have come up through the base, because the plugs do not pass through the holes.
+
+**Building it**
+
+1. Solder the small parts, or have the board maker do it, then the sockets.
+2. Solder a short stiff wire to each BAT pad under the XIAO, standing straight down. Plus and minus are marked on the XIAO and on the board. Put the XIAO on with the wires through the two inner holes. Check that they touch nothing else, and solder the 14 pins and the two wires.
+3. Solder two rows of 7 pins for the LoRa board. Plug it on **face down, with its button at the end marked BUTTON**. The wrong way round puts the supply on the wrong pins. Fit the antenna.
+4. **Cut everything below the board to 2 mm or less, and stick insulating (Kapton) tape over the heads of the tray's three steel screws.** Two of them lie right under the board, and a long pin could touch them and short.
+5. Check with a meter that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
+6. Power it from USB first, without the battery, and load the program. Then unplug USB, check the battery's polarity, and plug it in with the pump in a bowl of water. The pump must stay still. Do the [reset test](#setting-it-up) as well.
+
+Lay the board on the tray on 2.5 mm foam tape that does not conduct. Hold its left part with a cable tie through the tray's two slots there. Put no screws through it, because the battery is right below. It needs the hood from this repository in its present height (38.4 mm as printed). The one before 25 December 2026, 23:30 India time, was 3 mm lower. Measure your kit before you order: the height of the LoRa board's sockets and the length of its pins are our estimates.
 
 ## Loading the firmware
 
@@ -269,7 +311,7 @@ To change settings from the gateway, send a downlink on port 1. The unit takes i
 - **Battery.** Do not use a swollen, dented or unprotected cell. The heat switch acts only on solar charging, not on USB charging. With the hood off for USB, keep it dry.
 - **Battery life is an estimate:** about 3 mAh a day for measuring and reporting to the home receiver, and up to 4 mAh a day for the pump, so about two months without sun. LoRaWAN over a long distance uses more. In dense shade or indoors, plan to charge by USB.
 - **Pointed stakes and peg.** Keep loose ones away from small children.
-- **Strength.** In a computer estimate for ASA at 60 °C, a stake held its half of a 20 N sideways knock with a factor of 3.6, and the peg a 10 N pull on the hose with a factor of 3.7. The goal was 2. These are not physical tests, and in loose soil the unit would tip well before that.
+- **Strength.** In a computer estimate for ASA at 60 °C, a stake held its half of a 20 N sideways knock at the top of the case with a factor of 3.0, and the peg a 10 N pull on the hose with a factor of 3.7. The goal was 2. That is for a typical print: a badly bonded stake could snap at about that knock. These are not physical tests, and in loose soil the unit would tip well before that.
 - **Privacy.** Readings to the home receiver are signed, so they cannot be forged without your key, but they are not encrypted. LoRaWAN encrypts them.
 - **Radio rules.** The home link uses 865.4 MHz, in India's licence-exempt 865 to 868 MHz band. Other countries have other rules.
 
@@ -278,11 +320,11 @@ To change settings from the gateway, send a downlink on port 1. The unit takes i
 It is meant as a starting point that a company can take further. **It must not be sold or installed for others as it is.**
 
 - **Test first:** the pump switch with real parts, hot and cold, with a program that hangs on purpose. The pump's real flow at 3.6 to 4.2 V. The probe's drift over a season, in several soils. Rain, sun and algae.
-- **A second switch in series,** so that one failed transistor cannot empty the container, and a current sensor that notices a dry, stuck or unplugged pump.
+- **A pump switch that checks itself.** The circuit board has a second transistor in series, but nothing notices when one fails. Add that, and a current sensor that notices a dry, stuck or unplugged pump.
 - **See the water:** a float switch or a level sensor in the container, and a flow sensor in the hose.
 - **Two probes per pot,** so that one bad reading is noticed.
 - **A better pump.** The cheap one has brushes and wears out. A small peristaltic pump measures the dose more exactly and does not siphon.
-- **One circuit board** in place of the hand wiring, with a connector for the pump that cannot be plugged in the wrong way.
+- **One board with its own certified radio module,** in place of the carrier board and the two bought radio boards.
 - **Look into:** WPC equipment type approval for the radio, BIS registration for the cell (IS 16046 Part 2), UN 38.3 for shipping the cells, an IP rating (IS/IEC 60529) for the case, and the rules for electronic and battery waste. Rules change, so ask for the current list.
 
 ## In this repository
@@ -291,7 +333,7 @@ It is meant as a starting point that a company can take further. **It must not b
 |---|---|
 | [`firmware/plant_waterer`](firmware/plant_waterer) | The program. `water_plan.h` holds the rules for watering, `soil_math.h` the probe's arithmetic, and `config.h` the limits. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
-| [`hardware`](hardware) | STL, 3MF and STEP files, and the parametric source with its strength tests |
+| [`hardware`](hardware) | STL, 3MF and STEP files, the parametric source with its strength tests, and the [circuit board](hardware/pcb) |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 

@@ -10,11 +10,11 @@
  ],
  "partMaterial": "ASA",
  "madeFor": {
-  "loads": "source=dxlbhif2166136261;axis=z;parts=2tv5r,1,0 5gjkq,1,0 7ewes,1,0 9qu36,1,0 acm94,1,0 bo0cc,1,0 ddtuj,1,0 e343w,1,0 eyax2,1,0 f15ex,1,0 i603r,1,0 ojxsz,1,1 ponu5,1,0 pueir,1,0 puyqj,1,1 rvfg0,1,0 stak5,1,0 uojy0,5,0 xl76m,1,0;ojxsz:contact=-3,3,-3,3 -7,7,-7,7 -121,0,0,0;puyqj:contact=-3,3,-3,3 -7,7,-7,7 -121,0,-40.8,0;stake_a.depth @ stake_a.depth:mm1:80 @ stake_a.depth=80;hood.top @ hood.top:mm1:38.4 @ hood.top=38.4;holder.drop @ holder.drop:mm1:36 @ holder.drop=36;ojxsz:layout=3400,0,20,0,4.8,6,14,121;5gjkq:layout=3400,0,20,0,20.9,6,14,121;puyqj:layout=3400,0,20,0,-20.3,6,14,121;#=c0o3pj",
+  "loads": "source=d124e2jv2166136261;axis=z;parts=2tv5r,1,0 5gjkq,1,0 7ewes,1,0 9qu36,1,0 acm94,1,0 bo0cc,1,0 ddtuj,1,0 e343w,1,0 eyax2,1,0 f15ex,1,0 i603r,1,0 ojxsz,1,1 ponu5,1,0 pueir,1,0 puyqj,1,1 rvfg0,1,0 stak5,1,0 uojy0,5,0 xl76m,1,0;ojxsz:contact=-3,3,-3,3 -7,7,-7,7 -121,0,0,0;puyqj:contact=-3,3,-3,3 -7,7,-7,7 -121,0,-40.8,0;stake_a.depth @ stake_a.depth:mm1:80 @ stake_a.depth=80;hood.top @ hood.top:mm1:41.4 @ hood.top=41.4;holder.drop @ holder.drop:mm1:36 @ holder.drop=36;ojxsz:layout=3400,0,20,0,4.8,6,14,121;5gjkq:layout=3400,0,20,0,22.4,6,14,121;puyqj:layout=3400,0,20,0,-20.3,6,14,121;#=e3x83",
   "touches": "0=0;1=0;2=1;2:ojxsz=1;2:puyqj=1",
   "strength": "formed=",
-  "answer": "source=dxlbhif2166136261;axis=z;solid=4230464237;strength=270163030;up=[0,0,1];asked=37909451;seconds=5",
-  "edges": "12aus3=z -99~-61 -99~-4 near min:-99 max:-4;12vhx11=z -99~-61 -99~-4 near min:-99 max:-4;231s8x=x 0~0 -3~3 middle min:-3 max:3,y 0~0 -7~7 middle min:-7 max:7,z 25~25 0~0 near min:0 min:0"
+  "answer": "source=d124e2jv2166136261;axis=z;solid=4230464237;strength=270163030;up=[0,0,1];asked=496052558;seconds=5",
+  "edges": "12aus3=z -99~-61 -99~-4 near min:-99 max:-4;12vhx11=z -99~-61 -99~-4 near min:-99 max:-4;1jlh0qr=x 0~0 -3~3 middle min:-3 max:3,y 0~0 -7~7 middle min:-7 max:7,z 41~41 0~0 near min:0 min:0"
  },
  "partBox": [
   [-3,-7,-121],
@@ -50,7 +50,7 @@
    "faces": [
     "body flat [0,0,1] from [-3,-7,0] to [3,7,0] 0t7z-lpm3-100-@p841"
    ],
-   "through": [0,0,"25 mm"],
+   "through": [0,0,"41 mm"],
    "force": [0,"10 N",0],
    "supports": false
   }
