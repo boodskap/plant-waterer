@@ -1,0 +1,314 @@
+{
+ "model": "model.json",
+ "out": "out",
+ "looks": {
+  "spacers": "white",
+  "wire_sleeve": "white",
+  "holder": "#b9684a",
+  "stake_*": "#b9684a",
+  "peg": "#b9684a",
+  "gland": "#b9684a",
+  "probe": "pcb_black",
+  "tray": "teal",
+  "battery": "lipo",
+  "heat_switch": "cream",
+  "radio": "xiao_radio",
+  "panel": "solar_panel",
+  "driver": "board",
+  "pump": "cream",
+  "container": "#aebcc4",
+  "container_lid": "#8fa3ad",
+  "hose": "#7fb4c4"
+ },
+ "cutaway": {
+  "cut": [
+   "hood",
+   "tray",
+   "base",
+   "shade",
+   "wire_sleeve",
+   "holder",
+   "pot",
+   "pot_floor",
+   "soil",
+   "container",
+   "water",
+   "its_lid"
+  ],
+  "plane": {
+   "axis": "y",
+   "at": 0,
+   "remove": "-"
+  },
+  "view": [
+   0.05,
+   -1,
+   0.25
+  ],
+  "scene": [
+   {
+    "name": "pot",
+    "cylinder": [
+     104,
+     156
+    ],
+    "at": [
+     -20,
+     0,
+     -99
+    ],
+    "look": "brick",
+    "holes": [
+     {
+      "at": [
+       -20,
+       0,
+       -99
+      ],
+      "radius": 96
+     }
+    ]
+   },
+   {
+    "name": "pot_floor",
+    "cylinder": [
+     95.8,
+     7
+    ],
+    "at": [
+     -20,
+     0,
+     -173.5
+    ],
+    "look": "brick"
+   },
+   {
+    "name": "soil",
+    "cylinder": [
+     95.8,
+     129
+    ],
+    "at": [
+     -20,
+     0,
+     -105.5
+    ],
+    "look": "soil"
+   },
+   {
+    "name": "water",
+    "cylinder": [
+     72.6,
+     100
+    ],
+    "at": [
+     -212,
+     0,
+     -124.4
+    ],
+    "look": "water"
+   },
+   {
+    "name": "its_lid",
+    "cylinder": [
+     78,
+     2.5
+    ],
+    "at": [
+     -212,
+     0,
+     -35.75
+    ],
+    "look": "#8fa3ad",
+    "holes": [
+     {
+      "at": [
+       -212,
+       0,
+       -35.75
+      ],
+      "radius": 12.5
+     }
+    ]
+   }
+  ],
+  "labels": {
+   "panel": [
+    "Solar panel",
+    "charges the battery",
+    "r"
+   ],
+   "radio": [
+    "XIAO + LoRa radio",
+    "decides and reports",
+    "r"
+   ],
+   "battery": [
+    "LiPo battery",
+    "under the tray",
+    "r"
+   ],
+   "driver": [
+    "Pump switch",
+    "off unless it is driven",
+    "r"
+   ],
+   "probe": [
+    "Soil probe",
+    "measures first",
+    "r"
+   ],
+   "stake_b": [
+    "Stakes",
+    "carry the load",
+    "r"
+   ],
+   "soil": [
+    "Soil",
+    "in a pot or a planter",
+    "r"
+   ],
+   "peg": [
+    "Hose peg",
+    "away from the probe",
+    "l"
+   ],
+   "hose": [
+    "Hose",
+    "ends above the soil",
+    "l"
+   ],
+   "gland": [
+    "Lid gland",
+    "keeps mosquitoes out",
+    "l"
+   ],
+   "pump": [
+    "Pump",
+    "3 to 6 V",
+    "l"
+   ],
+   "water": [
+    "Small container",
+    "all that can ever run out",
+    "l"
+   ]
+  },
+  "hide": [
+   "container_lid"
+  ]
+ },
+ "exploded": {
+  "rows": [
+   "panel",
+   "shade",
+   [
+    "spacers",
+    "wire_sleeve"
+   ],
+   "hood",
+   [
+    "radio",
+    "driver"
+   ],
+   "tray",
+   [
+    "battery",
+    "heat_switch",
+    "gland"
+   ],
+   [
+    "base",
+    "container_lid"
+   ],
+   [
+    "stake_a",
+    "probe",
+    "stake_b",
+    "peg",
+    "pump"
+   ],
+   [
+    "holder",
+    "container"
+   ]
+  ],
+  "hide": [
+   "hose"
+  ],
+  "labels": {
+   "panel": [
+    "Solar panel",
+    "5 V, 60 mA, 68 × 37 mm"
+   ],
+   "shade": [
+    "Sunshade",
+    "printed"
+   ],
+   "spacers": [
+    "Spacers",
+    "printed, air gap for cooling"
+   ],
+   "hood": [
+    "Hood",
+    "printed"
+   ],
+   "radio": [
+    "XIAO nRF52840 + LoRa",
+    "Wio-SX1262, 865 MHz"
+   ],
+   "driver": [
+    "Pump switch board",
+    "AO3400A and small parts"
+   ],
+   "tray": [
+    "Tray",
+    "printed"
+   ],
+   "battery": [
+    "LiPo battery",
+    "500 mAh, protected"
+   ],
+   "heat_switch": [
+    "Heat switch",
+    "KSD9700, 40 °C, N/C"
+   ],
+   "base": [
+    "Base",
+    "printed"
+   ],
+   "probe": [
+    "Soil probe",
+    "capacitive V2.0, TLC555"
+   ],
+   "stake_b": [
+    "Two stakes",
+    "printed"
+   ],
+   "holder": [
+    "Probe holder",
+    "printed"
+   ],
+   "peg": [
+    "Hose peg",
+    "printed"
+   ],
+   "gland": [
+    "Lid gland",
+    "printed"
+   ],
+   "container_lid": [
+    "Container lid",
+    "with a 25 mm hole"
+   ],
+   "pump": [
+    "Submersible pump",
+    "DC 3 to 6 V, about ₹47"
+   ],
+   "container": [
+    "Container",
+    "opaque, 2 to 3 litres"
+   ]
+  }
+ }
+}

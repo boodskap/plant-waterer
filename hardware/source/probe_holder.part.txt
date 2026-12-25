@@ -1,0 +1,56 @@
+partdown 3
+part "Probe holder" {
+  use base = part("base.part")
+  use probe = part("probe.part")
+  material "ASA" (density: 1070 kg/m3)
+  color "#b9684a"
+  made by print(walls: 4, infill: 40)
+  or made by print(walls: 4, infill: 40), material "PETG"
+
+  param plate_t = 5 mm in 4..8 mm "Plate thickness"
+  param drop = 36 mm in 34..50 mm "Height of the block under the plate"
+  param slit_gap = 0.4 mm in 0.2..0.8 mm "Play around the probe"
+  param stake_gap = 0.5 mm in 0.3..0.8 mm "Play around the stakes"
+  let stake_x = 20 mm
+  let bottom = -(plate_t + drop)
+  let floor_t = 2.5 mm
+  let board_y = -2.7 mm
+
+  // Plate that bolts under the housing
+  sketch plate_plan on xy(-plate_t) { outline = rect(base.length, base.width, corner: 8 mm) }
+  plate = extrude(plate_plan, plate_t)
+  // Block that holds the probe's head and both stakes, and keeps the housing off the soil
+  sketch block_plan on xy(bottom) { outline = rect(52 mm, 15.6 mm, corner: 4 mm) }
+  block = extrude(block_plan, drop + 1 mm)
+  // Fairing that stiffens the block's root
+  root = fillet(edges(block, plate.bottom, concave), 3 mm)
+  // Water drips off this edge instead of creeping in to the probe
+  drip_edge = chamfer(edges(plate.bottom, plate.sides), 1.2 mm)
+
+  // Pocket for the probe's electronics. It is filled with epoxy
+  sketch pocket_plan on plate.top { pocket = rect(probe.width + 0.8 mm, 10 mm, corner: 1 mm) }
+  pocket = cut(pocket_plan, depth: plate_t + drop - floor_t)
+  // Slit that the probe slides down through
+  sketch slit_plan on plate.top { slit = rect(probe.width + slit_gap + 0.2 mm, probe.board_t + slit_gap, center: [0, board_y]) }
+  slit = cut(slit_plan)
+
+  // Sockets for the stakes, dropped in from above
+  sketch socket_plan on plate.top { s = repeat(rect(6 mm + stake_gap, 10 mm + stake_gap), at: [[-stake_x, 0], [stake_x, 0]]) }
+  sockets = cut(socket_plan)
+  // Seats for the stakes' heads. The housing clamps them
+  sketch seat_plan on plate.top { s = repeat(rect(6 mm + stake_gap, 14.6 mm), at: [[-stake_x, 0], [stake_x, 0]]) }
+  seats = cut(seat_plan, depth: 4.2 mm)
+
+  // Standard mount: M2.5 x 10 countersunk screws come up into the base
+  mount = hole(plate.bottom, at: [[-15 mm, 16 mm], [15 mm, 16 mm], [15 mm, -16 mm], [-15 mm, -16 mm]], d: 2.8 mm, countersink_d: 5.4 mm)
+
+  // The pump's lead comes down here, outside the block, so that drips fall off it
+  pump_lead = hole(plate.top, at: [-21.2 mm, 15 mm], d: base.lead_d)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // The board's back is 0.8 mm behind the middle of the slit
+  frame board = place(origin: [0, board_y + probe.board_t / 2, -7 mm], z: [0, 0, 1])
+  frame stake_left = place(origin: [-stake_x, 0, -0.2 mm], z: [0, 0, 1])
+  frame stake_right = place(origin: [stake_x, 0, -0.2 mm], z: [0, 0, 1])
+  frame print_bed = place(plate.top, at: [30 mm, 14 mm])
+}

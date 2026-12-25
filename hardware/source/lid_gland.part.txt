@@ -1,0 +1,30 @@
+partdown 3
+part "Lid gland" {
+  material "ASA" (density: 1070 kg/m3)
+  color "#b9684a"
+  made by print(walls: 4, infill: 40)
+  or made by print(walls: 4, infill: 40), material "PETG"
+  param plug_d = 24.6 mm in 20..32 mm "Plug, for a 25 mm hole in the lid"
+  param hose_d = 8 mm in 6..10 mm "Hose outside diameter"
+  param lead_d = 4.2 mm in 3..5 mm "Pump lead hole diameter"
+  param flange_d = 46 mm in 40..60 mm "Flange diameter"
+
+  // Flange that lies on the container's lid. z = 0 is the top of the lid
+  sketch flange_plan on xy { outline = circle(d: flange_d) }
+  flange = extrude(flange_plan, 4 mm)
+  rim = chamfer(edges(flange.top, flange.sides), 1 mm)
+  // Plug that sits in the hole
+  sketch plug_plan on flange.bottom { outline = circle(d: plug_d) }
+  plug = extrude(plug_plan, 8 mm)
+  // The hose and the pump's lead go through here
+  hose_way = hole(flange.top, at: [-4 mm, 0], d: hose_d + 0.6 mm)
+  lead_way = hole(flange.top, at: [6.8 mm, 0], d: lead_d)
+  // Lets air in as the water goes, too small for a mosquito
+  air = hole(flange.top, at: [0, 8.5 mm], d: 1 mm)
+  // M3 screws with nuts under the lid
+  screws = hole(flange.top, at: [[-17.6 mm, 0], [17.6 mm, 0]], d: 3.4 mm)
+
+  frame seat = place(flange.bottom, at: [0, 0])
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(flange.top, at: [0, 12 mm])
+}

@@ -1,0 +1,30 @@
+partdown 3
+part "Soil probe" {
+  bought
+  designation "Capacitive soil moisture sensor V2.0, 98 x 23 mm"
+  mass 8 g
+  color "#1d2b26"
+  // rough: outline from sellers' pages; the parts on the board are stand-ins
+  param length = 98 mm in 80..110 mm "Board length"
+  param width = 23 mm in 20..26 mm "Board width"
+  param board_t = 1.6 mm in 1..2.4 mm "Board thickness"
+
+  // Bare board with its pointed end down
+  sketch board_plan on xz { outline = polygon([[-width / 2, 0], [-width / 2, 14 mm - length], [-4 mm, -length], [4 mm, -length], [width / 2, 14 mm - length], [width / 2, 0]]) }
+  board = extrude(board_plan, board_t)
+  // Plug socket and the timer chip, on the side that faces +Y
+  sketch parts_plan on board.back {
+    socket = rect(8 mm, 7 mm, center: [0, -3.5 mm])
+  }
+  socket = extrude(parts_plan, 5.5 mm)
+  sketch chip_plan on board.back {
+    chip = rect(5 mm, 4 mm, center: [0, -18 mm])
+  }
+  chip = extrude(chip_plan, 1.6 mm)
+  color socket.back "#e8e6dc"
+  color socket.left "#e8e6dc"
+  color socket.right "#e8e6dc"
+  color socket.top "#e8e6dc"
+  color socket.bottom "#e8e6dc"
+  frame head = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

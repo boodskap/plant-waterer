@@ -1,0 +1,18 @@
+partdown 3
+part "Stake" {
+  material "ASA" (density: 1070 kg/m3)
+  color "#b9684a"
+  made by print(walls: 4, infill: 100)
+  or made by print(walls: 4, infill: 100), material "PETG"
+  param depth = 80 mm in 70..140 mm "Depth in the soil"
+  param thick = 6 mm in 5..6 mm "Thickness"
+  let tip = -(41 mm + depth)
+
+  // Drawn as it lies on the bed, so that its layers run along it
+  sketch side_view on yz(-thick / 2) {
+    outline = polygon([[-7 mm, 0], [-7 mm, -4 mm], [-5 mm, -4 mm], [-5 mm, tip + 22 mm], [-1.5 mm, tip], [1.5 mm, tip], [5 mm, tip + 22 mm], [5 mm, -4 mm], [7 mm, -4 mm], [7 mm, 0]])
+  }
+  body = extrude(side_view, thick)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(body.left, at: [0, 0])
+}

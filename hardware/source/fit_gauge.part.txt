@@ -1,0 +1,20 @@
+partdown 3
+part "Fit gauge, print first" {
+  use base = part("base.part")
+  use holder = part("probe_holder.part")
+  use probe = part("probe.part")
+  material "ASA" (density: 1070 kg/m3)
+  color "#c9c4b6"
+  made by print(walls: 3, infill: 30)
+  or made by print(walls: 3, infill: 30), material "PETG"
+  // The holder's slit, one stake socket and the hole for the pump's lead, at the same sizes
+  sketch plan on xy {
+    slab = rect(52 mm, 17 mm, center: [5 mm, 0], corner: 3 mm)
+    slit = rect(probe.width + holder.slit_gap + 0.2 mm, probe.board_t + holder.slit_gap, center: [0, 0])
+    socket = rect(6 mm + holder.stake_gap, 10 mm + holder.stake_gap, center: [22 mm, 0])
+    lead = circle(d: base.lead_d, center: [-15 mm, 0])
+    outline = slab - slit - socket - lead
+  }
+  body = extrude(plan, 3 mm)
+  frame print_bed = place(body.bottom, at: [0, -5 mm])
+}

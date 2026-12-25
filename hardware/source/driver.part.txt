@@ -1,0 +1,20 @@
+partdown 3
+part "Pump switch board" {
+  bought
+  designation "Perforated board, 32 x 24 mm, with the pump switch"
+  mass 6 g
+  color "#2f6b46"
+  // rough: a stand-in for the hand-wired board and its parts
+  sketch plan on xy { outline = rect(32 mm, 24 mm) }
+  board = extrude(plan, 1.6 mm)
+  sketch parts_plan on board.top {
+    mosfet = rect(3 mm, 3 mm, center: [8 mm, 6 mm])
+    fuse = circle(d: 7 mm, center: [-10 mm, 5 mm])
+    d1 = rect(5 mm, 2.6 mm, center: [-8 mm, -6 mm])
+    d2 = rect(5 mm, 2.6 mm, center: [1 mm, -6 mm])
+    d3 = rect(5 mm, 2.6 mm, center: [10 mm, -6 mm])
+    c1 = rect(4 mm, 2.6 mm, center: [0, 5 mm])
+  }
+  parts = extrude(parts_plan, 3 mm)
+  frame foot = place(board.bottom, at: [0, 0])
+}

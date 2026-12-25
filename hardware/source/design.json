@@ -1,0 +1,25 @@
+{
+ "v": 1,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-25T17:25:00Z"
+ },
+ "title": "Plant waterer",
+ "units": "metric",
+ "couldInjure": true,
+ "risks": [],
+ "suggest": [
+  {
+   "title": "Try it",
+   "about": "See a dose reach the soil and stop"
+  },
+  {
+   "title": "Build it",
+   "about": "Print, wire and set up one unit"
+  },
+  {
+   "title": "Knock test",
+   "about": "Do the stakes hold a sideways knock?"
+  }
+ ]
+}

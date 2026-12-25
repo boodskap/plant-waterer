@@ -1,0 +1,30 @@
+partdown 3
+part "Hose peg" {
+  material "ASA" (density: 1070 kg/m3)
+  color "#b9684a"
+  made by print(walls: 4, infill: 100)
+  or made by print(walls: 4, infill: 100), material "PETG"
+  param depth = 90 mm in 70..140 mm "Depth in the soil"
+  param above = 75 mm in 60..120 mm "Height above the soil"
+  param hose_d = 8 mm in 6..10 mm "Hose outside diameter"
+  param thick = 9 mm in 8..12 mm "Thickness"
+
+  // Drawn as it lies on the bed, so that its layers run along it. z = 0 is the soil
+  sketch side_view on yz(-thick) {
+    outline = polygon([[-9 mm, above], [-9 mm, 6 mm], [-6 mm, 0], [-6 mm, 24 mm - depth], [-1.5 mm, -depth], [1.5 mm, -depth], [6 mm, 24 mm - depth], [6 mm, 0], [9 mm, 6 mm], [9 mm, above]])
+  }
+  body = extrude(side_view, thick)
+  // Groove that the hose lies in
+  sketch groove_plan on xy(above) {
+    v = polygon([[1 mm, -hose_d / 2 - 1 mm], [1 mm, hose_d / 2 + 1 mm], [-3.4 mm, 1 mm], [-3.4 mm, -1 mm]])
+  }
+  groove = cut(groove_plan, depth: above - 6 mm)
+  // Slots for two cable ties round the hose
+  sketch ties_plan on body.right {
+    ties = repeat(rect(1.8 mm, 4 mm), at: [[-7 mm, 25 mm], [7 mm, 25 mm], [-7 mm, 60 mm], [7 mm, 60 mm]])
+  }
+  ties = cut(ties_plan)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(body.left, at: [0, 0])
+}

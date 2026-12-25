@@ -1,0 +1,15 @@
+partdown 3
+part "Hose" {
+  bought
+  designation "Soft PVC or silicone hose, 6 mm inside, 8 mm outside"
+  mass 12 g
+  color "#a9c7cf"
+  // From the pump's outlet, up through the lid and over to the peg. z = 0 is the ground
+  param from_x = -216 mm "Pump end"
+  param to_x = -78.5 mm "Peg end"
+  let ground = -177 mm
+  body = tube(along: [[from_x, 0, ground + 53.6 mm], [from_x, 0, 78 mm], [to_x, 0, 78 mm], [to_x, 0, -21 mm]], d: 8 mm, bend: 34 mm, wall: 1 mm)
+  // Lets air in under the lid, so that the hose cannot go on running as a siphon
+  air_hole = hole(place(origin: [from_x + 4 mm, 0, -53 mm], z: [1, 0, 0]), at: [0, 0], d: 2 mm, depth: 2 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,60 @@
+partdown 3
+assembly "Plant waterer" {
+  use base = part("base.part")
+  use hood = part("hood.part")
+  use tray = part("tray.part")
+  use shade = part("shade.part")
+  use spacers = part("spacer.part", copies: 4)
+  use wire_sleeve = part("spacer.part", bore: 4 mm)
+  use battery = part("battery.part")
+  use heat_switch = part("heat_switch.part")
+  use radio = part("radio.part")
+  use panel = part("panel.part")
+  use holder = part("probe_holder.part")
+  use probe = part("probe.part")
+  use stake_a = part("stake.part")
+  use stake_b = part("stake.part")
+  use driver = part("driver.part")
+  use peg = part("hose_peg.part")
+  use gland = part("lid_gland.part")
+  use pump = part("pump.part")
+  use container = part("container.part")
+  use container_lid = part("container_lid.part")
+  use hose = part("hose.part")
+
+  joint hood_on = fixed(base.home, hood.home, same_way: true)
+  joint tray_on = fixed(base.home, tray.home, same_way: true)
+  joint spacers_on = fixed(hood.posts, spacers.foot)
+  joint sleeve_on = fixed(hood.wire_seat, wire_sleeve.foot)
+  joint shade_on = fixed(wire_sleeve.head, shade.seat)
+  joint panel_on = fixed(shade.panel_seat, panel.foot)
+
+  frame battery_at = place(origin: [0, 0, 9.75 mm], z: [0, 0, 1])
+  frame switch_at = place(origin: [21.9 mm, 0, 9.75 mm], z: [0, 0, 1])
+  frame radio_at = place(origin: [21.5 mm, 0, 17.35 mm], z: [0, 0, 1])
+  joint battery_in = fixed(battery_at, battery.foot)
+  joint switch_in = fixed(switch_at, heat_switch.foot)
+  joint radio_in = fixed(radio_at, radio.foot)
+
+  // Everything below the housing is this product's own
+  joint holder_on = fixed(base.home, holder.home, same_way: true)
+  joint probe_in = fixed(holder.board, probe.head, same_way: true)
+  joint stake_a_in = fixed(holder.stake_left, stake_a.home, same_way: true)
+  joint stake_b_in = fixed(holder.stake_right, stake_b.home, same_way: true)
+
+  // Pump switch and diodes, on a scrap of perforated board
+  frame driver_at = place(origin: [-12 mm, 0, 17.35 mm], z: [0, 0, 1])
+  joint driver_in = fixed(driver_at, driver.foot)
+
+  // The water side: a small container beside the pot, and the peg that ends the hose in the soil.
+  // The soil is 41 mm under the housing, and the ground 177 mm
+  frame soil_at = place(origin: [-80 mm, 0, -41 mm], z: [0, 0, 1])
+  frame ground_at = place(origin: [-212 mm, 0, -177 mm], z: [0, 0, 1])
+  frame pump_at = place(origin: [-212 mm, 0, -174.5 mm], z: [0, 0, 1])
+  joint peg_in = fixed(soil_at, peg.home, same_way: true)
+  joint container_on = fixed(ground_at, container.foot, same_way: true)
+  joint pump_in = fixed(pump_at, pump.foot)
+  joint lid_on = fixed(container.mouth, container_lid.under)
+  joint gland_on = fixed(container_lid.top, gland.seat)
+  joint hose_in = fixed(base.home, hose.home, same_way: true)
+}

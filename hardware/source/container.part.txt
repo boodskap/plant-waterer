@@ -1,0 +1,16 @@
+partdown 3
+part "Container" {
+  bought
+  designation "Opaque food container, 2 to 3 litres, low and wide, with a lid"
+  mass 180 g
+  color "#c9d6dc"
+  // rough: any opaque container with a lid will do
+  param d = 150 mm in 120..200 mm "Diameter"
+  param high = 140 mm in 100..200 mm "Height"
+  sketch plan on xy { outline = circle(d: d) }
+  body = extrude(plan, high)
+  sketch room_plan on body.top { room = circle(d: d - 4 mm) }
+  room = cut(room_plan, depth: high - 2.5 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame mouth = place(origin: [0, 0, high], z: [0, 0, 1])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Pump" {
+  bought
+  designation "Mini submersible pump, DC 3 to 6 V, 80 to 120 L/h, 7.5 mm outlet"
+  mass 28 g
+  color "#f2f0ea"
+  // rough: sellers give only the outlet's size, so the body is a stand-in
+  sketch body_plan on xy { outline = circle(d: 24 mm) }
+  body = extrude(body_plan, 34 mm)
+  sketch cap_plan on body.top { outline = circle(d: 21 mm) }
+  cap = extrude(cap_plan, 8 mm)
+  sketch outlet_plan on cap.top { outline = circle(d: 7.5 mm, center: [-4 mm, 0]) }
+  outlet = extrude(outlet_plan, 9 mm)
+  frame foot = place(body.bottom, at: [0, 0])
+}

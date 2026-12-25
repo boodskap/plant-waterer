@@ -1,0 +1,17 @@
+partdown 3
+part "Container lid" {
+  bought
+  mass 40 g
+  color "#8fa3ad"
+  use container = part("container.part")
+  use gland = part("lid_gland.part")
+  // The container's own lid, with one 25 mm hole and two for screws
+  sketch plan on xy { outline = circle(d: container.d + 6 mm) }
+  plate = extrude(plan, 2.5 mm)
+  sketch skirt_plan on plate.bottom { skirt = circle(d: container.d + 6 mm) - circle(d: container.d + 1 mm) }
+  skirt = extrude(skirt_plan, 10 mm)
+  gland_hole = hole(plate.top, at: [0, 0], d: gland.plug_d + 0.4 mm)
+  screw_holes = hole(plate.top, at: [[-17.6 mm, 0], [17.6 mm, 0]], d: 3.4 mm)
+  frame under = place(plate.bottom, at: [0, 0])
+  frame top = place(plate.top, at: [0, 0])
+}
