@@ -80,7 +80,7 @@ One unit costs about **₹2,190** in electronics, plus about ₹930 for the case
 | Soft hose, 6 mm inside and 8 mm outside, about 1 m, and two-core cable for the pump, up to 4 mm thick | | 85 |
 | Clear two-part epoxy, 26 g ([Paint N Hardware](https://paintnhardware.com/epoxy-adhesives/950-araldite-klear-26g.html)) | 1 | 135 |
 | M2.5 screws: 4 countersunk × 10 mm (holder), 4 pan head × 10 mm (hood), 3 pan head × 14 mm (tray), 4 countersunk × 12 mm with nuts (sunshade). M3 × 12 mm with nuts: 2 (lid gland) | | 120 |
-| Neutral-cure silicone, clear varnish, foam tape, cable ties, glue-lined heat shrink, thin wire | | 300 |
+| Neutral-cure silicone, clear varnish, foam tape and soft foam, insulating tape, cable ties, glue-lined heat shrink, thin wire | | 300 |
 
 - **Probe:** look for the **TLC555** timer chip on it. Boards with an NE555 may not work from 3.3 V.
 - **Container:** opaque, so that no algae grow, and low enough that the water always stays below the end of the hose.
@@ -185,7 +185,7 @@ Fit the pump's and the probe's plugs after their wires have come up through the 
 5. Check with a meter that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
 6. Power it from USB first, without the battery, and load the program. Then unplug USB, check the battery's polarity, and plug it in with the pump in a bowl of water. The pump must stay still. Do the [reset test](#setting-it-up) as well.
 
-Lay the board on the tray on 2.5 mm foam tape that does not conduct. Hold its left part with a cable tie through the tray's two slots there. Put no screws through it, because the battery is right below. It needs the hood from this repository in its present height (38.4 mm as printed). The one before 25 December 2026, 23:30 India time, was 3 mm lower. Measure your kit before you order: the height of the LoRa board's sockets and the length of its pins are our estimates.
+Lay the board on the tray on 2.5 mm foam tape that does not conduct. Stick a pad of soft foam, about 10 × 15 mm and 5 mm thick, on top of the LoRa board, clear of the sunshade's nuts. The closed hood then keeps the board down. The pad should only touch the roof lightly: the gap there is 3.9 mm in the model, so measure yours and make the pad 1 to 1.5 mm thicker. Use no cable ties for the board, because the tray's slots cannot hold it, and no screws, because the battery is right below. It needs the hood from this repository in its present height (38.4 mm as printed). The one before 25 December 2026, 23:30 India time, was 3 mm lower. Measure your kit before you order: the height of the LoRa board's sockets and the length of its pins are our estimates.
 
 ## Loading the firmware
 
@@ -213,7 +213,7 @@ Test everything on the table first, with the pump in a bowl of water. Then close
 6. Lead the pump's cable up through its own hole in the holder and the base. Put a cable tie round it inside, so that it cannot be pulled out, and seal the hole with silicone.
 7. Finish all the soldering now, before the battery goes into the case: the boards with [D0 cut and checked](#wiring), the pump switch, the diodes, the heat switch, the panel's wires and the battery plug's socket. Lead the panel's wires down through the sunshade, the wire sleeve and the hood before you solder them. If you have to change the cell's own plug, cut and join one wire at a time, so that its two wires can never touch.
 8. Tape the battery to the base with the heat switch touching it, and leave it unplugged. Screw the tray over them with the three **14 mm** screws. Shorter ones barely grip, and the boards could shift onto the battery.
-9. Strap the radio boards to the tray. Fix the pump switch beside them with foam tape, and check that no bare metal of one touches the other. Stick the antenna flat inside the hood's long wall.
+9. Strap the radio boards to the tray. Fix the pump switch beside them with foam tape that does not conduct, and put soft foam between it and the hood's roof so that it cannot come loose. The tray's other two slots are blocked from below, so do not use a cable tie there. Check that no bare metal of one touches the other. Stick the antenna flat inside the hood's long wall.
 10. Screw the sunshade to the hood with the 12 mm screws and nuts, bond in the panel, and seal its edge, the wire sleeve and the screws.
 11. **Check the battery's plus and minus with a meter before you plug it in.** JST plugs are sold with either wire order, so do not trust the wire colors. The cell's plus must meet the wire to BAT+.
 12. With the pump in a bowl of water, plug in the battery. **The pump must stay still.** If it runs, unplug the battery at once: the MOSFET is the wrong way round or broken.
