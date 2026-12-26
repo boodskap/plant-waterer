@@ -4,6 +4,10 @@ A small solar unit that you can print and build yourself. It stands in a pot, me
 
 ![The plant waterer in its pot, with the hose peg and the water container](docs/images/hero.png)
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 > [!IMPORTANT]
 > This is a proof of concept. The program compiles for the board and its logic is tested on a computer, but nothing has been printed, wired or run with water yet. Have someone qualified check the design and the wiring before you use it. Companies are welcome to take it further: see [To make this a product](#to-make-this-a-product).
 
@@ -147,9 +151,7 @@ The diagram is also in [a PDF](docs/wiring_diagram.pdf) for printing.
 
 ## Circuit board
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [at the top of this page](#plant-waterer).
 
 This board can replace the wiring above. The radio boards are the same bought ones, simplified in the pictures, and the program does not change.
 
